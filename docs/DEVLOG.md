@@ -3,3 +3,6 @@
 ## v0.2.0 — 2019-11-22
 - tighten load class tier tariff table and validate duplicate rate classes implementation notes in DEVLOG
 
+## v0.4.0 — 2020-08-07
+- polish validate meter records and write exception register implementation notes in DEVLOG
+

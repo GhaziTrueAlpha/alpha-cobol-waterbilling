@@ -4,11 +4,13 @@
 
 **Stack:** COBOL
 
-**Status:** v0.2.0 development checkpoint (2019-11-22)
+**Status:** v0.4.0 development checkpoint (2020-08-07)
 
 ## Recent checkpoints
 - v0.1.0 (2019-11-16): bootstrap WATERBILL argument handling and usage entry point
 - v0.2.0 (2019-11-22): tighten load class tier tariff table and validate duplicate rate classes implementation notes in DEVLOG
+- v0.3.0 (2020-08-02): load class tier tariff table and validate duplicate rate classes
+- v0.4.0 (2020-08-07): polish validate meter records and write exception register implementation notes in DEVLOG
 
 ## Next milestone
-- v0.3.0: load class tier tariff table and validate duplicate rate classes
+- v0.5.0: validate meter records and write exception register
