@@ -6,3 +6,6 @@
 ## v0.4.0 — 2020-08-07
 - polish validate meter records and write exception register implementation notes in DEVLOG
 
+## v0.6.0 — 2020-10-14
+- review compute prorated tiered water charges and write posting register implementation notes in DEVLOG
+
