@@ -9,3 +9,6 @@
 ## v0.6.0 — 2020-10-14
 - review compute prorated tiered water charges and write posting register implementation notes in DEVLOG
 
+## v0.8.0 — 2022-10-03
+- clarify apply late fees and signed prior balances to total amount due implementation notes in DEVLOG
+
