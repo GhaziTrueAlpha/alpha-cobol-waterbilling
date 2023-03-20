@@ -12,3 +12,6 @@
 ## v0.8.0 — 2022-10-03
 - clarify apply late fees and signed prior balances to total amount due implementation notes in DEVLOG
 
+## v0.11.0 — 2023-03-20
+- clarify compose combined reason codes and print batch control totals implementation notes in DEVLOG
+
