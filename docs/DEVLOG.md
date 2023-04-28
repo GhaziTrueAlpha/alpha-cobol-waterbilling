@@ -15,3 +15,6 @@
 ## v0.11.0 — 2023-03-20
 - clarify compose combined reason codes and print batch control totals implementation notes in DEVLOG
 
+## v0.13.0 — 2023-04-28
+- record add baseline waterbilling regression checks for proration, late, and leak rules implementation...
+
