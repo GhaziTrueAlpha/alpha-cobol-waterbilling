@@ -18,3 +18,6 @@
 ## v0.13.0 — 2023-04-28
 - record add baseline waterbilling regression checks for proration, late, and leak rules implementation...
 
+## v0.14.0 — 2023-05-05
+- clarify add baseline waterbilling regression checks for proration, late, and leak rules implementation...
+
