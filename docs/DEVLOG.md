@@ -21,3 +21,6 @@
 ## v0.14.0 — 2023-05-05
 - clarify add baseline waterbilling regression checks for proration, late, and leak rules implementation...
 
+## v0.16.0 — 2023-05-30
+- prepare reject duplicate accounts and add edge-case meter fixture implementation notes in DEVLOG
+
