@@ -24,3 +24,6 @@
 ## v0.16.0 — 2023-05-30
 - prepare reject duplicate accounts and add edge-case meter fixture implementation notes in DEVLOG
 
+## v0.19.0 — 2026-10-04
+- record validate leak flag values and blank accounts, extend edge regression coverage implementation notes...
+
