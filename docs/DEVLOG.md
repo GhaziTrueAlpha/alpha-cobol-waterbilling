@@ -27,3 +27,6 @@
 ## v0.19.0 — 2026-10-04
 - record validate leak flag values and blank accounts, extend edge regression coverage implementation notes...
 
+## v0.20.0 — 2026-10-09
+- review WATERBILL.cob design notes ahead of v0.21.0
+
