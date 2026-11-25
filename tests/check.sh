@@ -24,13 +24,15 @@ awk -F'=' '/^total_due=/ { if ($2 + 0 == 1005.35) ok = 1 } END { exit !ok }' "$B
 trim "$BUILD/edge-postings.dat"
 trim "$BUILD/edge-exceptions.dat"
 [ "$(wc -l < "$BUILD/edge-postings.dat")" -eq 7 ]
-[ "$(wc -l < "$BUILD/edge-exceptions.dat")" -eq 2 ]
+[ "$(wc -l < "$BUILD/edge-exceptions.dat")" -eq 4 ]
 grep -q '^D0001|DUP_ACCOUNT|' "$BUILD/edge-exceptions.dat"
 grep -q '^R0002|NEG_READ|' "$BUILD/edge-exceptions.dat"
+grep -q '^X0001|BAD_LEAK|' "$BUILD/edge-exceptions.dat"
+grep -q '^|BAD_ACCOUNT|' "$BUILD/edge-exceptions.dat"
 awk -F'|' '$1 == "D0002" { ok = ($4 + 0 == 0 && $10 + 0 == 0 && $11 + 0 == -28.50) } END { exit !ok }' "$BUILD/edge-postings.dat"
 awk -F'|' '$1 == "D0003" { ok = ($9 + 0 == 78.00 && $11 + 0 == 209.50 && $12 == "LEAK") } END { exit !ok }' "$BUILD/edge-postings.dat"
 awk -F'|' '$1 == "D0004" { ok = ($9 + 0 == 250.00) } END { exit !ok }' "$BUILD/edge-postings.dat"
 awk -F'|' '$1 == "D0005" { ok = ($9 + 0 == 250.00) } END { exit !ok }' "$BUILD/edge-postings.dat"
 awk -F'|' '$1 == "R0001" { ok = ($4 + 0 == 62.00 && $8 + 0 == 298.30 && $11 + 0 == 298.30 && $12 == "ROLLOVER") } END { exit !ok }' "$BUILD/edge-postings.dat"
 awk -F'|' '$1 == "R0003" { ok = ($4 + 0 == 120.00 && $9 + 0 == 195.00 && $10 + 0 == 0.15 && $11 + 0 == 426.65 && $12 == "ROLLOVER+LEAK+LATE") } END { exit !ok }' "$BUILD/edge-postings.dat"
-echo "waterbilling rollover checks passed"
+echo "waterbilling edge validation checks passed"
