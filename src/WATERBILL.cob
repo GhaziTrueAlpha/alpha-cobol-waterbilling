@@ -31,6 +31,7 @@ FD EXCEPTION-FILE.
 
 WORKING-STORAGE SECTION.
 01 WS-ARG-COUNT PIC 9(2) VALUE 0.
+01 WS-FIRST-ARG PIC X(200).
 01 WS-TARIFF-PATH PIC X(200).
 01 WS-METER-PATH PIC X(200).
 01 WS-POSTING-PATH PIC X(200).
@@ -131,6 +132,18 @@ WORKING-STORAGE SECTION.
 PROCEDURE DIVISION.
 MAIN-PARA.
     ACCEPT WS-ARG-COUNT FROM ARGUMENT-NUMBER
+    IF WS-ARG-COUNT = 1
+        MOVE 1 TO ARGUMENT-NUMBER
+        ACCEPT WS-FIRST-ARG FROM ARGUMENT-VALUE
+        IF FUNCTION TRIM(WS-FIRST-ARG) = "--help"
+            DISPLAY "usage: waterbilling <tariff> <meters> <postings> <exceptions>"
+            STOP RUN
+        END-IF
+        IF FUNCTION TRIM(WS-FIRST-ARG) = "-h"
+            DISPLAY "usage: waterbilling <tariff> <meters> <postings> <exceptions>"
+            STOP RUN
+        END-IF
+    END-IF
     IF WS-ARG-COUNT NOT = 4
         DISPLAY "usage: waterbilling <tariff> <meters> <postings> <exceptions>"
         MOVE 1 TO RETURN-CODE
@@ -184,7 +197,7 @@ PRINT-SUMMARY.
     MOVE WS-TOTAL-CREDIT TO WS-ED-TOTAL-CREDIT
     MOVE WS-TOTAL-LATE TO WS-ED-TOTAL-LATE
     MOVE WS-TOTAL-DUE TO WS-ED-TOTAL-DUE
-    DISPLAY "waterbilling 0.9.5 summary"
+    DISPLAY "waterbilling 1.0 summary"
     DISPLAY "billed=" FUNCTION TRIM(WS-ED-BILLED)
         " exceptions=" FUNCTION TRIM(WS-ED-EXCEPTIONS)
     DISPLAY "current_charges=" FUNCTION TRIM(WS-ED-TOTAL-BILLED)

@@ -1,4 +1,4 @@
-# edge cases: duplicate account, credit balance, zero usage, leak caps, dial rollover, bad flags
+# edge cases: duplicates, credit balance, zero usage, caps, rollover, bad flags, tier boundaries
 D0001|R|100.00|130.00|30|0|0.00|0
 D0001|R|200.00|210.00|30|0|0.00|0
 D0002|R|100.00|100.00|30|0|-40.00|60
@@ -10,3 +10,6 @@ R0002|R|90000.00|100.00|30|0|0.00|0
 R0003|R|99950.00|70.00|30|1|10.00|15
 X0001|R|100.00|120.00|30|X|0.00|0
 |R|100.00|120.00|30|0|0.00|0
+B0001|R|0.00|25.00|30|0|0.00|0
+B0002|R|0.00|10.00|30|0|0.00|0
+B0003|C|0.00|80.00|30|0|0.00|0

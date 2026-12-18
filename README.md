@@ -1,18 +1,36 @@
 # Prorated Water Bill Engine
 
-> Small water utilities still prorate tiered rates for mid-cycle move-ins and apply leak credits by hand, which produces disputed finals and inconsistent exceptions. This GnuCOBOL batch engine loads a class-based tier tariff, normalizes consumption for billing days, handles analog meter rollover, leak credits, late fees, and credit balances, then writes audit-ready posting and exception registers.
+Small water utilities still prorate tiered rates for mid-cycle move-ins and apply leak credits by hand, which produces disputed finals and inconsistent exceptions. This GnuCOBOL batch engine loads a class-based tier tariff, normalizes consumption for billing days, handles analog meter rollover, leak credits, late fees, and credit balances, then writes audit-ready posting and exception registers.
 
-**Stack:** COBOL
+**Stack:** COBOL  
+**Edition:** Public  
+**Maintainer:** Alpha Insiders
 
-**Status:** v0.20.0 development checkpoint (2026-10-09)
+## Features
+- Prorates tier boundaries and the base service charge by actual billed days, rounded to cents
+- Applies a leak credit on usage above twice the prorated tier-one allowance, capped at $250 and at current charges
+- Supports five-digit meter rollover, duplicate-account rejection, signed prior balances, and late fees only when past due
+- Separates valid postings from exception records with explicit reason codes for batch reconciliation
 
-## Recent checkpoints
-- v0.15.0 (2023-05-25): add baseline waterbilling regression checks for proration, late, and leak rules
-- v0.16.0 (2023-05-30): prepare reject duplicate accounts and add edge-case meter fixture implementation notes in DEVLOG
-- v0.17.0 (2026-09-25): reject duplicate accounts and add edge-case meter fixture
-- v0.18.0 (2026-10-01): handle five-digit analog meter rollover with bounded usage guard
-- v0.19.0 (2026-10-04): record validate leak flag values and blank accounts, extend edge regression coverage implementation notes...
-- v0.20.0 (2026-10-09): review WATERBILL.cob design notes ahead of v0.21.0
+## Quick start
+```bash
+Compile with cobc -x -free -o waterbilling src/WATERBILL.cob, then run ./waterbilling samples/tariff.dat samples/meters.dat out-postings.dat out-exceptions.dat.
+```
 
-## Next milestone
-- v0.21.0: validate leak flag values and blank accounts, extend edge regression coverage
+## Project layout
+- `CHANGELOG.md`
+- `LICENSE`
+- `README.md`
+- `VERSION`
+- `docs/DEVLOG.md`
+- `samples/edge-meters.dat`
+- `samples/meters.dat`
+- `samples/tariff.dat`
+- `src/WATERBILL.cob`
+- `tests/check.sh`
+
+## Versioning
+This repository follows a versioned commit timeline: each commit in the history records a concrete milestone, starting from 0.1.0 up to v1.0.0. See `CHANGELOG.md` for the full release timeline.
+
+## License
+MIT © 2026 Alpha Insiders
